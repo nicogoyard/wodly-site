@@ -1,251 +1,420 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="UTF-8"/>
-<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>WODly — Ton coach CrossFit quotidien</title>
-<meta name="description" content="WODly génère ton WOD du jour, adapté à ton niveau et ton matériel. Timer, warm-up, scaling, records personnels."/>
-<link href="fonts/fonts.css" rel="stylesheet"/>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WODly — Un WOD par jour, le même pour tout le monde</title>
+<meta name="description" content="WODly, c'est ta box sur ton tel : un WOD par jour, le même pour toute la communauté, adapté à ton niveau. Échauffement, chrono, records, coach IA et montres connectées.">
+<meta name="theme-color" content="#22304A">
+<meta property="og:title" content="WODly — Un WOD par jour, le même pour tout le monde">
+<meta property="og:description" content="Ta box sur ton tel : le WOD du jour, adapté à ton niveau, avec échauffement, chrono et records.">
+<meta property="og:image" content="https://site.wodly-app.com/img/wod-du-jour.webp">
+<meta property="og:url" content="https://site.wodly-app.com/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<!-- Police hébergée sur le site, comme sur les pages légales : aucun appel à
+     Google Fonts, qui recevrait l'adresse IP de chaque visiteur. -->
+<link rel="stylesheet" href="fonts/fonts.css">
 <style>
-  *{margin:0;padding:0;box-sizing:border-box;}
-  :root{
-    /* Alignée sur l'apparence Denim de l'app (2026-09-11), celle que voient
-       les athlètes par défaut. L'orange vif sert aux aplats et au grand texte ;
-       --orange-ink, plus sombre, sert partout où l'orange devient du petit
-       texte sur fond clair — c'est la correction de contraste faite dans l'app. */
-    --denim:#22304A;
-    --denim-deep:#1A2438;
-    --orange:#E85F28;
-    --orange-ink:#C2410C;
-    --dark:#18181B;
-    --cream:#FCF6EA;
-    --gray:#656C79;
-    --light:#F2EFE9;
-    --border:#E8E4DE;
-  }
-  body{font-family:'Plus Jakarta Sans',sans-serif;background:#fff;color:var(--dark);line-height:1.5;}
+:root{
+  --nuit:#22304A; --nuit-2:#1A2438; --orange:#FF6B35; --orange-plein:#E85F28; --orange-texte:#C2410C;
+  --creme:#F5F4F0; --carte:#FFFFFF; --texte:#18181B; --doux:#5C5850; --bord:#E8E4DE; --fond:#FFFFFF;
+  --ombre:0 18px 50px rgba(34,48,74,.12);
+}
+@media (prefers-color-scheme: dark){
+  :root{ --creme:#141B29; --carte:#1C2536; --texte:#F3F1EC; --doux:#B4AEA4; --bord:#2B3548; --fond:#0F1521; --orange-texte:#FF8A5B; --ombre:0 18px 50px rgba(0,0,0,.45); }
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,sans-serif;background:var(--fond);color:var(--texte);line-height:1.55;-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+.contenu{max-width:1080px;margin:0 auto;padding:0 16px}
+@media (min-width:640px){.contenu{padding:0 24px}}
 
-  /* NAV */
-  nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(255,255,255,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:0 24px;height:64px;display:flex;align-items:center;justify-content:space-between;}
-  .nav-logo{display:flex;align-items:center;gap:10px;}
-  .nav-logo img{width:36px;height:36px;border-radius:10px;}
-  .nav-logo span{font-size:1.1rem;font-weight:900;letter-spacing:-.5px;}
-  .nav-cta{background:var(--orange);color:#fff;border:none;border-radius:10px;padding:9px 18px;font-family:inherit;font-size:.85rem;font-weight:700;cursor:pointer;text-decoration:none;}
+/* Navigation */
+nav{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--fond) 88%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--bord)}
+nav .contenu{height:62px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.marque{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:900;font-size:1.15rem;letter-spacing:-.5px}
+.marque img{width:34px;height:34px;border-radius:9px}
+.liens{display:none;gap:22px;font-size:.86rem;font-weight:700}
+.liens a{text-decoration:none;color:var(--doux)}
+.liens a:hover{color:var(--texte)}
+@media (min-width:820px){.liens{display:flex}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border-radius:14px;padding:14px 22px;font-weight:800;font-size:.95rem;text-decoration:none;border:0;cursor:pointer;font-family:inherit;transition:transform .15s ease}
+.btn:hover{transform:translateY(-1px)}
+.btn-orange{background:var(--orange-plein);color:#fff}
+.btn-nuit{background:var(--nuit);color:#fff}
+.btn-clair{background:var(--carte);color:var(--texte);border:1.5px solid var(--bord)}
+.btn-petit{padding:9px 16px;font-size:.82rem;border-radius:11px}
+.btn svg{width:20px;height:20px;flex-shrink:0}
 
-  /* HERO */
-  .hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:linear-gradient(180deg,var(--cream) 0%,#fff 100%);padding:80px 24px 60px;}
-  .hero-badge{display:inline-flex;align-items:center;gap:8px;background:#FFF0E9;border:1.5px solid #FFD6C0;border-radius:20px;padding:6px 14px;font-size:.75rem;font-weight:700;color:var(--orange-ink);margin-bottom:28px;letter-spacing:.3px;}
-  .hero-badge span{width:6px;height:6px;border-radius:50%;background:var(--orange);animation:pulse 2s infinite;}
-  @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.6;transform:scale(.85)}}
-  .hero h1{font-size:clamp(2.4rem,6vw,4rem);font-weight:900;line-height:1.05;letter-spacing:-2px;max-width:680px;margin-bottom:20px;}
-  .hero h1 em{font-style:normal;color:var(--orange);}
-  .hero p{font-size:1.1rem;color:var(--gray);max-width:480px;margin-bottom:36px;font-weight:500;}
-  .hero-btns{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;}
-  .btn-primary{background:var(--denim);color:#fff;border:none;border-radius:14px;padding:16px 28px;font-family:inherit;font-size:.95rem;font-weight:700;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px;}
-  .btn-secondary{background:#fff;color:var(--dark);border:2px solid var(--border);border-radius:14px;padding:16px 28px;font-family:inherit;font-size:.95rem;font-weight:700;cursor:pointer;text-decoration:none;}
-  .hero-img{width:min(280px,80vw);height:min(280px,80vw);border-radius:32px;margin-bottom:48px;box-shadow:0 30px 80px rgba(255,107,53,.18),0 8px 32px rgba(0,0,0,.08);}
+/* Héros */
+.heros{background:linear-gradient(180deg,var(--nuit) 0%,var(--nuit-2) 100%);color:#fff;overflow:hidden}
+.heros .contenu{display:grid;gap:40px;padding-top:56px;padding-bottom:0;align-items:end}
+@media (min-width:900px){.heros .contenu{grid-template-columns:1.1fr .9fr;padding-top:80px}}
+.pastille{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:6px 13px;font-size:.74rem;font-weight:700;letter-spacing:.3px}
+.pastille i{width:7px;height:7px;border-radius:50%;background:var(--orange)}
+.heros h1{font-size:clamp(2.3rem,7vw,4.1rem);line-height:1.03;letter-spacing:-2px;font-weight:900;margin:22px 0 18px}
+.heros h1 em{font-style:normal;color:var(--orange)}
+.heros p.intro{font-size:1.08rem;color:rgba(255,255,255,.78);max-width:520px;margin-bottom:28px}
+.stores{display:flex;flex-wrap:wrap;gap:10px}
+.stores .btn-clair{background:#fff;color:var(--nuit);border:0}
+.heros .note{font-size:.78rem;color:rgba(255,255,255,.6);margin-top:14px}
+.heros .texte{padding-bottom:56px}
+@media (min-width:900px){.heros .texte{padding-bottom:90px}}
+.telephones{position:relative;height:420px;display:flex;justify-content:center}
+@media (min-width:900px){.telephones{height:600px}}
+.telephone{width:230px;border-radius:38px;padding:9px;background:#0B0F18;box-shadow:0 30px 80px rgba(0,0,0,.45);position:absolute;top:0}
+.telephone img{border-radius:30px;width:100%}
+@media (min-width:900px){.telephone{width:270px}}
+.telephone.devant{z-index:2;left:50%;transform:translateX(-58%)}
+.telephone.derriere{z-index:1;left:50%;transform:translateX(-2%) rotate(6deg);top:50px;opacity:.9}
 
-  /* FEATURES */
-  .section{padding:80px 24px;max-width:1000px;margin:0 auto;}
-  .section-label{font-size:.7rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--orange-ink);margin-bottom:14px;}
-  .section h2{font-size:clamp(1.8rem,4vw,2.8rem);font-weight:900;letter-spacing:-1px;margin-bottom:48px;max-width:560px;}
-  .features{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;}
-  .feat{background:var(--light);border-radius:20px;padding:28px;position:relative;overflow:hidden;}
-  .feat::before{content:attr(data-n);position:absolute;top:-12px;right:16px;font-size:5rem;font-weight:900;color:rgba(0,0,0,.04);line-height:1;}
-  .feat-icon{width:44px;height:44px;border-radius:12px;background:var(--denim);color:#fff;display:flex;align-items:center;justify-content:center;margin-bottom:16px;}
-  .feat h3{font-size:1rem;font-weight:800;margin-bottom:8px;}
-  .feat p{font-size:.85rem;color:var(--gray);line-height:1.6;}
+/* Sections */
+section{padding:84px 0}
+.etiquette{font-size:.7rem;font-weight:800;letter-spacing:3px;text-transform:uppercase;color:var(--orange-texte);margin-bottom:12px}
+h2{font-size:clamp(1.8rem,4.6vw,2.7rem);line-height:1.1;letter-spacing:-1px;font-weight:900;margin-bottom:18px;max-width:640px}
+.chapo{font-size:1.04rem;color:var(--doux);max-width:620px}
+.creme{background:var(--creme)}
 
-  /* PLANS */
-  .plans-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:8px;}
-  .plan{border-radius:20px;padding:28px;border:2px solid var(--border);position:relative;}
-  .plan.featured{border-color:var(--orange);background:linear-gradient(135deg,var(--cream),#fff);}
-  .plan.elite{border-color:var(--denim);background:linear-gradient(168deg,var(--denim) 0%,var(--denim-deep) 100%);color:#fff;}
-  .plan-badge{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--orange);color:#fff;border-radius:20px;padding:4px 14px;font-size:.6rem;font-weight:800;letter-spacing:1.5px;white-space:nowrap;}
-  .plan h3{font-size:1rem;font-weight:700;margin-bottom:4px;opacity:.7;}
-  .plan .price{font-size:2rem;font-weight:900;letter-spacing:-1px;margin-bottom:20px;}
-  .plan .price span{font-size:.9rem;font-weight:600;opacity:.6;}
-.price-year{font-size:.78rem;font-weight:600;color:var(--gray);margin:-16px 0 20px;}
-  .plan.elite .price-year{color:rgba(255,255,255,.62);}
-  .plan ul{list-style:none;display:flex;flex-direction:column;gap:8px;margin-bottom:24px;}
-  .plan ul li{font-size:.82rem;display:flex;align-items:center;gap:8px;}
-  /* Coche DESSINÉE, plus un caractère (2026-09-11). « ✓ » et « ✕ » sont rendus
-     par la police système : sur iOS et macOS ils prennent l'allure des symboles
-     d'Apple, ce qui jurait avec le reste. Deux bords en L pivotés, et le trait
-     suit la couleur du texte partout. */
-  .plan ul li::before{content:'';width:11px;height:6px;flex-shrink:0;margin-top:-3px;
-    border:2px solid var(--orange-ink);border-top:none;border-right:none;transform:rotate(-45deg);}
-  .plan.elite ul li::before{border-color:var(--orange);}
-    .plan ul li.no::before{content:'';width:10px;height:10px;border:none;transform:none;margin-top:0;
-    background:linear-gradient(45deg,transparent 44%,#9BA3AF 44%,#9BA3AF 56%,transparent 56%),
-               linear-gradient(-45deg,transparent 44%,#9BA3AF 44%,#9BA3AF 56%,transparent 56%);}
-  .plan ul li.no{opacity:.5;}
-  .plan-btn{width:100%;padding:13px;border-radius:12px;font-family:inherit;font-size:.88rem;font-weight:700;cursor:pointer;border:2px solid var(--dark);background:transparent;color:var(--dark);}
-  .plan.featured .plan-btn{background:var(--orange);border-color:var(--orange);color:#fff;}
-  .plan.elite .plan-btn{background:#fff;border-color:#fff;color:var(--dark);}
+/* Histoire */
+.histoire{display:grid;gap:36px}
+.histoire>div{max-width:760px}
+.histoire p{color:var(--doux);margin-bottom:14px;font-size:1rem}
+.histoire p strong{color:var(--texte)}
+.a-completer{border:2px dashed var(--orange);border-radius:18px;padding:20px;background:color-mix(in srgb,var(--orange) 7%,var(--carte))}
+.a-completer b{display:block;font-size:.72rem;letter-spacing:2px;text-transform:uppercase;color:var(--orange-texte);margin-bottom:8px}
+.a-completer ul{margin-left:18px;color:var(--doux);font-size:.9rem}
+.a-completer li{margin-bottom:6px}
+.citation{margin:22px 0 0;padding:18px 20px;border-left:4px solid var(--orange);background:var(--carte);border-radius:0 16px 16px 0;font-size:1.05rem;font-weight:600;color:var(--texte);line-height:1.5}
+.citation cite{display:block;margin-top:8px;font-size:.82rem;font-weight:600;font-style:normal;color:var(--doux)}
+.photo-vide{aspect-ratio:4/5;border-radius:22px;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;font-weight:700;color:var(--orange-texte);border:2px dashed var(--orange);background:color-mix(in srgb,var(--orange) 5%,var(--carte));margin-bottom:16px}
 
-  /* TRUST */
-  .trust{background:linear-gradient(168deg,var(--denim) 0%,var(--denim-deep) 100%);color:#fff;padding:60px 24px;text-align:center;}
-  .trust h2{font-size:clamp(1.6rem,4vw,2.4rem);font-weight:900;letter-spacing:-1px;margin-bottom:12px;}
-  .trust p{opacity:.6;margin-bottom:32px;font-size:1rem;}
-  .trust .btn-primary{background:var(--orange);}
-  .stats{display:flex;justify-content:center;gap:48px;flex-wrap:wrap;margin-top:48px;padding-top:40px;border-top:1px solid rgba(255,255,255,.1);}
-  .stat{text-align:center;}
-  .stat .val{font-size:2.2rem;font-weight:900;letter-spacing:-1px;color:var(--orange);}
-  .stat .lbl{font-size:.75rem;opacity:.5;font-weight:600;letter-spacing:1px;text-transform:uppercase;margin-top:4px;}
+/* Principe : 3 piliers */
+.piliers{display:grid;gap:14px;margin-top:40px}
+@media (min-width:760px){.piliers{grid-template-columns:repeat(3,1fr)}}
+.pilier{background:var(--carte);border:1px solid var(--bord);border-radius:20px;padding:24px}
+.pilier .num{width:36px;height:36px;border-radius:11px;background:var(--nuit);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900;margin-bottom:14px}
+.pilier h3{font-size:1.05rem;font-weight:800;margin-bottom:6px}
+.pilier p{font-size:.9rem;color:var(--doux)}
 
-  /* FOOTER */
-  footer{background:#fff;border-top:1px solid var(--border);padding:32px 24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;font-size:.8rem;color:var(--gray);}
-  footer a{color:var(--gray);text-decoration:none;font-weight:600;}
-  footer a:hover{color:var(--dark);}
-  .footer-links{display:flex;gap:24px;}
+/* Fonctionnalités */
+.fonction{display:grid;gap:30px;align-items:center;padding:34px 0}
+@media (min-width:860px){.fonction{grid-template-columns:1fr 1fr;gap:60px}.fonction.inverse .visuel{order:2}}
+.visuel{display:flex;justify-content:center}
+.ecran{width:min(290px,78vw);border-radius:34px;padding:8px;background:#0B0F18;box-shadow:var(--ombre)}
+.ecran img{border-radius:27px;width:100%}
+.fonction h3{font-size:clamp(1.4rem,3.4vw,1.9rem);font-weight:900;letter-spacing:-.6px;line-height:1.15;margin-bottom:12px}
+.fonction p{color:var(--doux);margin-bottom:12px}
+.puces{list-style:none;margin-top:6px}
+.puces li{position:relative;padding-left:24px;margin-bottom:8px;font-size:.94rem}
+.puces li::before{content:"";position:absolute;left:0;top:.5em;width:10px;height:10px;border-radius:3px;background:var(--orange)}
 
-  @media(max-width:600px){
-    .hero h1{font-size:2.2rem;}
-    .stats{gap:28px;}
-  }
+/* Alex */
+.alex{background:var(--nuit);color:#fff;border-radius:28px;padding:34px 22px;display:grid;gap:26px}
+@media (min-width:860px){.alex{grid-template-columns:1fr 1fr;padding:50px;align-items:center}}
+.alex h2{color:#fff}
+.alex .chapo{color:rgba(255,255,255,.75)}
+.bulle{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:18px;padding:16px 18px;font-size:.92rem;margin-bottom:10px}
+.bulle.athlete{background:var(--orange-plein);border:0;margin-left:16%}
+.bulle small{display:block;font-size:.66rem;letter-spacing:1.6px;text-transform:uppercase;opacity:.65;font-weight:800;margin-bottom:4px}
+.alex .exemple{font-size:.72rem;color:rgba(255,255,255,.5);margin-top:6px}
+
+/* Montres */
+.montres{display:grid;gap:16px;margin-top:40px}
+@media (min-width:860px){.montres{grid-template-columns:repeat(3,1fr)}}
+.montre{background:var(--carte);border:1px solid var(--bord);border-radius:22px;padding:22px;display:flex;flex-direction:column;gap:14px}
+.montre .cadrans{display:flex;gap:10px;justify-content:center;min-height:150px;align-items:center}
+.cadran{width:120px;border-radius:30px;overflow:hidden;background:#000;box-shadow:0 10px 26px rgba(0,0,0,.25)}
+.cadran.rond{border-radius:50%}
+.montre h3{font-size:1.05rem;font-weight:800}
+.montre p{font-size:.88rem;color:var(--doux)}
+.statut{align-self:flex-start;font-size:.7rem;font-weight:800;border-radius:999px;padding:4px 10px;background:color-mix(in srgb,var(--orange) 14%,var(--carte));color:var(--orange-texte)}
+.garmin-visuel{width:130px;height:130px;border-radius:50%;background:radial-gradient(circle at 50% 40%,#2a3a58,#0B0F18);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:900;font-size:1.6rem;letter-spacing:-1px;box-shadow:0 10px 26px rgba(0,0,0,.25)}
+.garmin-visuel span{color:var(--orange)}
+
+/* Tarifs */
+.tarifs{display:grid;gap:14px;margin-top:40px}
+@media (min-width:860px){.tarifs{grid-template-columns:repeat(3,1fr);align-items:stretch}}
+.offre{background:var(--carte);border:1.5px solid var(--bord);border-radius:22px;padding:26px;display:flex;flex-direction:column}
+.offre.mise{border-color:var(--orange);box-shadow:var(--ombre)}
+.offre h3{font-size:1.1rem;font-weight:800}
+.prix{font-size:2.2rem;font-weight:900;letter-spacing:-1px;margin:8px 0 2px}
+.prix small{font-size:.9rem;font-weight:700;color:var(--doux);letter-spacing:0}
+.annuel{font-size:.8rem;color:var(--doux);min-height:1.3em;margin-bottom:16px}
+.offre ul{list-style:none;flex:1}
+.offre li{font-size:.9rem;padding:7px 0 7px 24px;position:relative;border-top:1px solid var(--bord)}
+.offre li::before{content:"✓";position:absolute;left:2px;color:var(--orange-plein);font-weight:900}
+.tarifs-note{font-size:.8rem;color:var(--doux);margin-top:16px}
+
+/* FAQ */
+.faq{max-width:760px;margin-top:30px}
+details{border-bottom:1px solid var(--bord);padding:18px 0}
+summary{font-weight:800;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:1.3rem;line-height:1;color:var(--orange-texte)}
+details[open] summary::after{content:"–"}
+details p{color:var(--doux);margin-top:10px;font-size:.95rem}
+
+/* Appel final + pied */
+.final{text-align:center}
+.final h2{margin:0 auto 14px}
+.final .chapo{margin:0 auto 26px}
+.final .stores{justify-content:center}
+footer{border-top:1px solid var(--bord);padding:34px 0 46px;font-size:.84rem;color:var(--doux)}
+footer .contenu{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center}
+footer nav{position:static;background:none;border:0;backdrop-filter:none;display:flex;gap:18px;flex-wrap:wrap}
+footer a{text-decoration:none;font-weight:700}
+footer a:hover{color:var(--texte)}
 </style>
 </head>
 <body>
 
 <nav>
-  <div class="nav-logo">
-    <img src="logo.png" alt="WODly" width="36" height="36"/>
-    <span>WODly</span>
+  <div class="contenu">
+    <a class="marque" href="#"><img src="img/logo.webp" alt="" width="34" height="34">WODly</a>
+    <div class="liens">
+      <a href="#histoire">L'histoire</a>
+      <a href="#fonctionnalites">L'app</a>
+      <a href="#alex">Coach Alex</a>
+      <a href="#montres">Montres</a>
+      <a href="#tarifs">Tarifs</a>
+      <a href="#faq">FAQ</a>
+    </div>
+    <a class="btn btn-orange btn-petit" href="#telecharger">Télécharger</a>
   </div>
-  <a href="#telechargement" class="nav-cta">Télécharger — Gratuit</a>
 </nav>
 
-<section class="hero">
-  <img class="hero-img" src="logo.png" alt="WODly" width="280" height="280"/>
-  <div class="hero-badge"><span></span>Disponible sur iOS</div>
-  <h1>Ton WOD du jour, <em>généré pour toi.</em></h1>
-  <p>WODly crée chaque jour un entraînement adapté à ton niveau, ton matériel et tes objectifs. Échauffement généré pour ce WOD-là, timer intégré, scaling — tout y est.</p>
-  <div class="hero-btns">
-    <a href="#telechargement" class="btn-primary">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
-      App Store
-    </a>
-    <a href="#fonctionnalites" class="btn-secondary">Découvrir →</a>
+<header class="heros">
+  <div class="contenu">
+    <div class="texte">
+      <span class="pastille"><i></i>iPhone · Android · Apple Watch · Wear OS</span>
+      <h1>Ta box,<br>sur ton <em>tel</em>.</h1>
+      <p class="intro">Chaque jour, un WOD. Le même pour toute la communauté, avec les charges et les adaptations de ton niveau. Échauffement, chrono et records compris : tu n'as plus qu'à t'entraîner.</p>
+      <div class="stores">
+        <a class="btn btn-clair" href="https://apps.apple.com/app/id6785467040">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.37 1.43c0 1.14-.42 2.2-1.17 3-.81.87-2.13 1.54-3.2 1.45-.14-1.1.4-2.26 1.13-3.02.82-.86 2.22-1.5 3.24-1.43zM20.5 17.2c-.56 1.3-.83 1.88-1.55 3.03-1 1.6-2.42 3.6-4.18 3.61-1.56.02-1.96-1.02-4.08-1-2.12 0-2.56 1.02-4.12 1.01-1.76-.02-3.1-1.82-4.1-3.42C-.33 15.97-.62 10.9 1.17 8.17 2.44 6.24 4.44 5.1 6.33 5.1c1.92 0 3.13 1.05 4.72 1.05 1.55 0 2.49-1.05 4.72-1.05 1.68 0 3.46.92 4.73 2.5-4.16 2.28-3.48 8.22.99 9.6z"/></svg>
+          App Store
+        </a>
+        <a class="btn btn-clair" href="https://play.google.com/store/apps/details?id=com.nicolasgoyard.wodly">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.6 1.8 13.8 12 3.6 22.2c-.37-.2-.6-.6-.6-1.07V2.87c0-.47.23-.87.6-1.07zm11.3 11.3 2.5 2.5-11.2 6.4 8.7-8.9zm0-2.2L6.2 2l11.2 6.4-2.5 2.5zm3.4 1.1 2.7 1.55c.8.46.8 1.62 0 2.08l-2.7 1.55L15.9 13l2.4-2.4z" transform="translate(0 -.3)"/></svg>
+          Google Play
+        </a>
+      </div>
+      <p class="note">Gratuit pour commencer. Sans engagement.</p>
+    </div>
+    <div class="telephones" aria-hidden="true">
+      <div class="telephone derriere"><img src="img/seance.webp" alt="" width="550" height="1195" loading="eager"></div>
+      <div class="telephone devant"><img src="img/wod-du-jour.webp" alt="" width="550" height="1195" loading="eager"></div>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<section id="histoire">
+  <div class="contenu histoire">
+    <div>
+      <p class="etiquette">L'histoire</p>
+      <h2>Savoir quoi faire en arrivant à la salle, et comment bien le faire.</h2>
+      <p>Je m'appelle Nicolas. <strong>Ancien pompier de Paris</strong>, j'étais habitué aux séances de sport toutes faites qui mêlaient cardio, travail fonctionnel et haltérophilie, et j'ai pratiqué le CrossFit pendant un an. Quand l'aventure s'est terminée en 2022, je voulais garder une activité physique très régulière, en box.</p>
+      <p>Une blessure m'a obligé à limiter le CrossFit sur les membres inférieurs. Je suis passé à la musculation, et j'en ai perdu le goût. J'ai voulu reprendre le CrossFit dans le coin cross training de ma salle, mais <strong>créer mes propres WOD était difficile</strong>. J'ai essayé une application qui reprenait les WOD des compétitions : il me manquait les conseils d'exécution et l'échauffement. J'ai repris en box, mais c'est un budget, et je n'avais pas le temps d'être aux séances dirigées.</p>
+      <p>Puis ma mère a voulu essayer. Je suis convaincu que le CrossFit est un sport extrêmement intéressant à tout âge, sur le plan physique comme anatomique. En <strong>mars 2026</strong>, j'ai donc commencé à développer ma propre application : <strong>un WOD, son échauffement, et les conseils d'exécution qui vont avec</strong>. Les séances sont construites par un moteur de programmation, pas dictées par une IA.</p>
+      <p>Une bêta de deux mois en juillet et août a permis de l'affiner. Deux coachs de CrossFit diplômés ont rejoint le projet, et avec eux nous avons constitué une base de plus de 300 exercices, chacun décrit avec ses consignes d'exécution.</p>
+      <blockquote class="citation">« Je voulais une app qui me dise quoi faire en arrivant à la salle, et comment bien le faire, sans qu'une IA décide de mes séances à ma place. »<cite>Nicolas, fondateur de WODly</cite></blockquote>
+    </div>
+  </div>
+
+  <div class="contenu">
+    <div class="piliers">
+      <div class="pilier"><div class="num">1</div><h3>Un WOD par jour</h3><p>Le même pour toute la communauté. Pas de séance à inventer : tu ouvres l'app, le travail du jour est là.</p></div>
+      <div class="pilier"><div class="num">2</div><h3>Adapté à ton niveau</h3><p>Débutant, intermédiaire ou avancé : charges, répétitions et mouvements de remplacement suivent ton niveau et ton matériel.</p></div>
+      <div class="pilier"><div class="num">3</div><h3>Ensemble</h3><p>Tu enregistres ton score, tu vois ceux des autres, tu relèves des défis. Comme au tableau blanc de la box.</p></div>
+    </div>
   </div>
 </section>
 
-<div id="fonctionnalites" class="section">
-  <div class="section-label">Fonctionnalités</div>
-  <h2>Tout ce dont tu as besoin pour t'entraîner.</h2>
-  <div class="features">
-    <div class="feat" data-n="01">
-      <div class="feat-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/></svg></div>
-      <h3>WOD du jour</h3>
-      <p>Un entraînement différent chaque jour, calibré sur ton niveau et ton matériel. Les benchmarks officiels — Murph, Fran, Helen, Grace — et des séances composées pour toi.</p>
+<section id="fonctionnalites" class="creme">
+  <div class="contenu">
+    <p class="etiquette">L'app</p>
+    <h2>Tout ce qu'il faut autour du WOD.</h2>
+    <p class="chapo">De l'échauffement au score, WODly t'accompagne à chaque étape de la séance.</p>
+
+    <div class="fonction">
+      <div class="visuel"><div class="ecran"><img src="img/wod-du-jour.webp" alt="Écran du WOD du jour dans WODly" width="550" height="1195" loading="lazy"></div></div>
+      <div>
+        <h3>Le WOD du jour, à ta mesure</h3>
+        <p>Chaque mouvement affiche la charge prévue pour ton niveau. Un mouvement ne te convient pas, il te manque du matériel ou tu as une gêne ? Le bouton « Adapter » te propose des remplaçants qui gardent l'esprit de la séance.</p>
+        <ul class="puces"><li>Charges par niveau, homme et femme</li><li>Mouvements de remplacement</li><li>Fiche de chaque exercice, avec vidéo</li></ul>
+      </div>
     </div>
-    <div class="feat" data-n="02">
-      <div class="feat-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 10v3.5l2.5 1.5M9.5 2h5M19 6l-1.6 1.6"/></svg></div>
-      <h3>Timer CrossFit complet</h3>
-      <p>AMRAP, For Time, EMOM, Tabata, Rounds — chaque format a son timer dédié avec sons natifs, même en mode silencieux.</p>
+
+    <div class="fonction inverse">
+      <div class="visuel"><div class="ecran"><img src="img/warm-up.webp" alt="Écran de l'échauffement" width="550" height="1195" loading="lazy"></div></div>
+      <div>
+        <h3>Un échauffement pensé pour la séance</h3>
+        <p>L'échauffement prépare les mouvements du WOD du jour : mise en route, activation, puis montée en intensité. L'app t'indique aussi le matériel à sortir avant de commencer.</p>
+      </div>
     </div>
-    <div class="feat" data-n="03">
-      <div class="feat-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2.4"/><circle cx="10" cy="17" r="2.4"/></svg></div>
-      <h3>Scaling intelligent</h3>
-      <p>Chaque mouvement s'adapte à ton niveau. Alternatives proposées, options allégées, jamais bloqué faute de matériel ou de force.</p>
+
+    <div class="fonction">
+      <div class="visuel"><div class="ecran"><img src="img/seance.webp" alt="Écran d'une séance en cours avec le chrono" width="550" height="1195" loading="lazy"></div></div>
+      <div>
+        <h3>Un chrono qui connaît les formats</h3>
+        <p>AMRAP, EMOM, For Time, Tabata, Death By : le chrono enchaîne les minutes, annonce l'exercice suivant et compte pour toi. Tu poses ton téléphone et tu t'entraînes.</p>
+      </div>
     </div>
-    <div class="feat" data-n="04">
-      <div class="feat-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5s5.5 4.4 5.5 9.4a5.5 5.5 0 0 1-11 0c0-2 1-3.4 1-3.4s.6 1.6 1.8 1.6c1.6 0 1.7-2.6 1.7-4.2 0-1.8.9-3.4 1-3.4Z"/></svg></div>
-      <h3>Warm-ups générés</h3>
-      <p>Pas un catalogue figé : chaque échauffement est construit pour le WOD qui suit. Corps complet, haut ou bas du corps ; préparation cardio ou préparation force. Huit propositions par jour, calées sur ton matériel — et les zones que tu déclares douloureuses sont contournées.</p>
+
+    <div class="fonction inverse">
+      <div class="visuel"><div class="ecran"><img src="img/generateur.webp" alt="Écran du générateur de WOD" width="550" height="1195" loading="lazy"></div></div>
+      <div>
+        <h3>WOD Gen et Builder</h3>
+        <p>Envie d'une séance en plus ? Le WOD Gen crée un WOD selon ton objectif (force, cardio ou mixte), ta durée et ton matériel. Avec le Builder, tu composes le tien, mouvement par mouvement.</p>
+      </div>
     </div>
-    <div class="feat" data-n="05">
-      <div class="feat-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10v5a5 5 0 0 1-10 0V4ZM7 5.5H4.5V8A3 3 0 0 0 7 11M17 5.5h2.5V8A3 3 0 0 1 17 11M9.5 14h5M12 14v2.5M8.5 20h7"/></svg></div>
-      <h3>PRs &amp; suivi perf</h3>
-      <p>Enregistre tes temps, rounds et charges. Suis ta progression mouvement par mouvement, identifie tes axes d'amélioration.</p>
+
+    <div class="fonction">
+      <div class="visuel"><div class="ecran"><img src="img/progression.webp" alt="Écran de suivi de la progression" width="550" height="1195" loading="lazy"></div></div>
+      <div>
+        <h3>Tes records et ta progression</h3>
+        <p>Chaque séance enregistrée nourrit ton historique : records personnels, courbes de progression, badges, et un score de performance qui situe ta séance par rapport au rythme attendu pour ton niveau.</p>
+      </div>
     </div>
-    <div class="feat" data-n="06">
-      <div class="feat-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><circle cx="8.5" cy="8.5" r="1.15" fill="currentColor" stroke="none"/><circle cx="15.5" cy="15.5" r="1.15" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.15" fill="currentColor" stroke="none"/></svg></div>
-      <h3>Générateur illimité</h3>
-      <p>Besoin d'un WOD différent ? Le moteur génératif crée un entraînement unique en tenant compte de tes préférences du moment.</p>
+
+    <div class="fonction inverse">
+      <div class="visuel"><div class="ecran"><img src="img/communaute.webp" alt="Écran de la communauté" width="550" height="1195" loading="lazy"></div></div>
+      <div>
+        <h3>La communauté et les défis</h3>
+        <p>Tout le monde fait le même WOD : tu vois les scores des autres, tu peux indiquer ta box et défier tes amis sur une séance.</p>
+      </div>
     </div>
   </div>
-</div>
+</section>
 
-<div class="section" style="background:var(--light);max-width:none;padding:80px 24px;">
-<div style="max-width:1000px;margin:0 auto;">
-  <div class="section-label">Abonnements</div>
-  <h2>Commence gratuit, évolue quand tu veux.</h2>
-  <div class="plans-grid">
-
-    <div class="plan">
-      <h3>Gratuit</h3>
-      <div class="price">0 € <span>/ mois</span></div>
-      <ul>
-        <li>WOD du jour</li>
-        <li>Timer CrossFit complet</li>
-        <li>Scaling &amp; warm-ups</li>
-        <li>Bibliothèque exercices</li>
-        <li>1 WOD généré / jour</li>
-        <li>5 PRs personnels</li>
-        <li>Sans publicité</li>
-        <li class="no">Pas d'historique</li>
-        <li class="no">Communauté verrouillée</li>
-        <li class="no">Benchmarks verrouillés</li>
-      </ul>
-      <button class="plan-btn">Télécharger</button>
+<section id="alex">
+  <div class="contenu">
+    <div class="alex">
+      <div>
+        <p class="etiquette" style="color:#FF9A70">Coach IA</p>
+        <h2>Alex, un coach à qui poser tes questions.</h2>
+        <p class="chapo">Alex connaît le WOD du jour, ton niveau et tes dernières séances. Il t'aide à préparer la séance : stratégie, découpage des séries, choix des charges, adaptation d'un mouvement. Il ne remplace pas la programmation : il t'aide à en tirer le meilleur.</p>
+        <p class="chapo" style="margin-top:12px">Avec l'abonnement Élite, l'analyse IA lit aussi tes séances et te propose des pistes pour progresser.</p>
+      </div>
+      <div>
+        <div class="bulle athlete"><small>Toi</small>Je n'ai pas de rameur ce matin.</div>
+        <div class="bulle"><small>Alex</small>Tu pourrais prendre le vélo à la place, avec le même nombre de calories : le stimulus reste proche. Le bouton « Adapter » du WOD te permet de l'appliquer en un geste.</div>
+        <p class="exemple">Exemple d'échange, pour illustrer le ton.</p>
+      </div>
     </div>
-
-    <div class="plan featured">
-      <div class="plan-badge">70 % DES FONCTIONNALITÉS</div>
-      <h3>Pro</h3>
-      <div class="price">1,99 € <span>/ mois</span></div>
-      <div class="price-year">ou 19,90 €/an, soit 2 mois offerts</div>
-      <ul>
-        <li>Tout Gratuit — sans pub</li>
-        <li>10 WOD générés / jour</li>
-        <li>Historique illimité</li>
-        <li>PRs illimités</li>
-        <li>Benchmarks &amp; Hero WODs</li>
-        <li>Communauté complète</li>
-        <li>Création de WODs perso</li>
-      </ul>
-      <button class="plan-btn">Commencer</button>
-    </div>
-
-    <div class="plan elite">
-      <h3>Élite</h3>
-      <div class="price">2,99 € <span>/ mois</span></div>
-      <div class="price-year">ou 29,90 €/an, soit 2 mois offerts</div>
-      <ul>
-        <li>Tout Pro</li>
-        <li>WOD générés illimités</li>
-        <li>Analyse IA des performances</li>
-        <li>Coach IA Alex</li>
-        <li>Programmes Open, Hyrox, force…</li>
-      </ul>
-      <button class="plan-btn">Tout inclus</button>
-    </div>
-
   </div>
-</div>
-</div>
+</section>
 
-<div class="trust" id="telechargement">
-  <h2>Prêt à t'entraîner ?</h2>
-  <p>Disponible gratuitement sur l'App Store. Aucun engagement.</p>
-  <a href="#" class="btn-primary">
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
-    Télécharger sur l'App Store
-  </a>
-  <div class="stats">
-    <div class="stat"><div class="val">40</div><div class="lbl">WOD écrits à la main</div></div>
-    <div class="stat"><div class="val">11</div><div class="lbl">Benchmarks officiels</div></div>
-    <div class="stat"><div class="val">8</div><div class="lbl">Warm-ups chaque jour</div></div>
+<section id="montres" class="creme">
+  <div class="contenu">
+    <p class="etiquette">Montres</p>
+    <h2>Le WOD au poignet.</h2>
+    <p class="chapo">Lance la séance depuis ta montre, suis le chrono et l'exercice en cours sans sortir ton téléphone.</p>
+    <div class="montres">
+      <div class="montre">
+        <div class="cadrans">
+          <div class="cadran"><img src="img/apple-watch-2-wod-du-jour.webp" alt="WODly sur Apple Watch : WOD du jour" width="416" height="496" loading="lazy"></div>
+          <div class="cadran"><img src="img/apple-watch-4-seance.webp" alt="WODly sur Apple Watch : séance en cours" width="416" height="496" loading="lazy"></div>
+        </div>
+        <h3>Apple Watch</h3>
+        <p>Le WOD du jour, le décompte et la séance en cours, avec les timers AMRAP, EMOM et Tabata.</p>
+      </div>
+      <div class="montre">
+        <div class="cadrans">
+          <div class="cadran rond"><img src="img/wear-1-accueil.webp" alt="WODly sur Wear OS : accueil" width="454" height="454" loading="lazy"></div>
+          <div class="cadran rond"><img src="img/wear-3-wod-du-jour.webp" alt="WODly sur Wear OS : WOD du jour" width="454" height="454" loading="lazy"></div>
+        </div>
+        <h3>Wear OS (Galaxy Watch…)</h3>
+        <p>La même séance sur les montres Android, avec l'enregistrement de l'effort dans Health Connect.</p>
+      </div>
+      <div class="montre">
+        <div class="cadrans"><div class="garmin-visuel">WOD<span>ly</span></div></div>
+        <span class="statut">En cours de validation</span>
+        <h3>Garmin</h3>
+        <p>L'application Garmin est en cours de validation sur le Connect IQ Store.</p>
+      </div>
+    </div>
   </div>
-</div>
+</section>
+
+<section id="tarifs">
+  <div class="contenu">
+    <p class="etiquette">Tarifs</p>
+    <h2>Gratuit pour commencer.</h2>
+    <p class="chapo">Le WOD du jour est gratuit. Les abonnements ouvrent l'historique, la communauté complète, le coach Alex et les programmes.</p>
+    <div class="tarifs">
+      <div class="offre">
+        <h3>Gratuit</h3>
+        <div class="prix">0 €</div>
+        <div class="annuel"></div>
+        <ul>
+          <li>WOD du jour</li><li>Timer CrossFit complet</li><li>Adaptations et échauffements</li><li>Bibliothèque d'exercices</li><li>1 WOD généré par jour</li><li>5 records personnels</li>
+        </ul>
+      </div>
+      <div class="offre">
+        <h3>Pro</h3>
+        <div class="prix">1,99 € <small>/mois</small></div>
+        <div class="annuel">ou 19,90 € par an</div>
+        <ul>
+          <li>Tout le plan Gratuit</li><li>10 WOD générés par jour</li><li>Historique illimité</li><li>Records illimités</li><li>Benchmarks et Hero WODs</li><li>Communauté complète</li><li>Création de WODs perso</li>
+        </ul>
+      </div>
+      <div class="offre mise">
+        <h3>Élite</h3>
+        <div class="prix">2,99 € <small>/mois</small></div>
+        <div class="annuel">ou 29,90 € par an</div>
+        <ul>
+          <li>Tout le plan Pro</li><li>WOD générés illimités</li><li>Analyse IA des performances</li><li>Coach IA Alex</li><li>Programmes spécialisés : Open, Hyrox, endurance, force…</li>
+        </ul>
+      </div>
+    </div>
+    <p class="tarifs-note">Prix en euros, toutes taxes comprises. Abonnement sans engagement, géré et résiliable depuis ton compte App Store ou Google Play.</p>
+  </div>
+</section>
+
+<section id="faq" class="creme">
+  <div class="contenu">
+    <p class="etiquette">Questions</p>
+    <h2>Questions fréquentes</h2>
+    <div class="faq">
+      <details><summary>Faut-il être inscrit dans une box pour utiliser WODly ?</summary><p>Non. WODly s'adresse à tous ceux qui s'entraînent en CrossFit ou en training fonctionnel, en box, en salle ou à la maison. Tu indiques le matériel dont tu disposes et l'app en tient compte.</p></details>
+      <details><summary>Je débute : le WOD du jour est-il fait pour moi ?</summary><p>Oui. Le WOD est le même pour tout le monde, mais les charges, le volume et les mouvements s'adaptent à ton niveau. Chaque exercice a sa fiche avec une vidéo, et le bouton « Adapter » propose des versions plus accessibles.</p></details>
+      <details><summary>Et si j'ai une blessure ou une gêne ?</summary><p>Tu peux déclarer une zone sensible dans l'app : l'échauffement et le WOD Gen l'évitent, et le WOD du jour te signale les mouvements qui la sollicitent. WODly ne remplace pas un avis médical : en cas de douleur, consulte un professionnel de santé.</p></details>
+      <details><summary>Dans quelles langues l'app est-elle disponible ?</summary><p>WODly est disponible en 12 langues, dont le français, l'anglais, l'espagnol, le portugais, l'italien, l'allemand, le néerlandais, le polonais et le suédois. L'app suit la langue de ton téléphone.</p></details>
+      <details><summary>Comment résilier mon abonnement ?</summary><p>L'abonnement se gère depuis ton compte App Store (iPhone) ou Google Play (Android), rubrique Abonnements. Il est sans engagement. Les conditions complètes sont dans les <a href="cgu.html">CGU</a>.</p></details>
+      <details><summary>Comment supprimer mon compte ?</summary><p>Depuis l'app, dans Réglages → Compte. La suppression efface ton compte et tes données ; les détails sont dans la <a href="politique-de-confidentialite.html">politique de confidentialité</a>.</p></details>
+    </div>
+  </div>
+</section>
+
+<section id="telecharger" class="final">
+  <div class="contenu">
+    <p class="etiquette">Prêt ?</p>
+    <h2>Le WOD du jour t'attend.</h2>
+    <p class="chapo">Télécharge WODly, choisis ton niveau, et lance ta première séance.</p>
+    <div class="stores">
+      <a class="btn btn-nuit" href="https://apps.apple.com/app/id6785467040">Télécharger sur l'App Store</a>
+      <a class="btn btn-orange" href="https://play.google.com/store/apps/details?id=com.nicolasgoyard.wodly">Disponible sur Google Play</a>
+    </div>
+  </div>
+</section>
+
+</main>
 
 <footer>
-  <span>© 2026 WODLY. Tous droits réservés. · <a href="mentions-legales.html" style="color:inherit">Mentions légales</a></span>
-  <div class="footer-links">
-    <a href="politique-de-confidentialite.html">Confidentialité</a>
-    <a href="cgu.html">CGU</a>
-    <a href="mailto:contact@wodly-app.com">Contact</a>
+  <div class="contenu">
+    <span>© 2026 WODLY · EURL au capital de 100 €</span>
+    <nav aria-label="Liens légaux">
+      <a href="mentions-legales.html">Mentions légales</a>
+      <a href="cgu.html">CGU</a>
+      <a href="politique-de-confidentialite.html">Confidentialité</a>
+      <a href="mailto:admin@wodly-app.com">admin@wodly-app.com</a>
+    </nav>
   </div>
 </footer>
 
