@@ -54,7 +54,15 @@
   <p id="sous">Invite tes partenaires d'entraînement sur WODly. Les 3 meilleurs recruteurs gagnent.</p>
 </header>
 
-<main>
+<main id="attente" class="cache" style="text-align:center">
+  <div class="carte">
+    <h2>Le concours ouvre le lundi 8 décembre à minuit</h2>
+    <p>Reviens à ce moment-là pour récupérer ton lien perso et commencer à marquer des points.</p>
+    <div id="decompte" style="font-size:1.6rem;font-weight:900;color:#E85F28;margin:14px 0 6px"></div>
+    <p class="petit"><a href="reglement.html">Lire le règlement</a></p>
+  </div>
+</main>
+<main id="contenu" class="cache">
   <!-- ═════ Filleul : arrivé par le lien d'un parrain ═════ -->
   <section id="filleul" class="cache">
     <div class="carte" id="etape-mail">
@@ -117,6 +125,17 @@
 <footer>© 2026 WODLY — <a href="../mentions-legales.html">Mentions légales</a> · <a href="../politique-de-confidentialite.html">Confidentialité</a></footer>
 
 <script>
+/* Page fermée jusqu'à l'ouverture du concours (demandé le 2026-12-06).
+   Le serveur refuse de toute façon les adresses avant le 8 décembre. */
+const OUVERTURE = new Date('2026-12-08T00:00:00+01:00');
+function porte(){
+  const reste = OUVERTURE - Date.now();
+  if (reste <= 0) { $('attente').classList.add('cache'); $('contenu').classList.remove('cache'); return true; }
+  $('attente').classList.remove('cache');
+  const j = Math.floor(reste / 864e5), h = Math.floor(reste / 36e5) % 24, m = Math.floor(reste / 6e4) % 60, sec = Math.floor(reste / 1e3) % 60;
+  $('decompte').textContent = (j ? j + ' j ' : '') + String(h).padStart(2,'0') + ' h ' + String(m).padStart(2,'0') + ' min ' + String(sec).padStart(2,'0') + ' s';
+  return false;
+}
 const URL_SB = 'https://pfbebvvbkcskmprvlluo.supabase.co';
 const CLE = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBmYmVidnZia2Nza21wcnZsbHVvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODA2MTkzODEsImV4cCI6MjA5NjE5NTM4MX0.dB43W1_ayBWvh5t25cAUWK_O7-dW0j3cCVRJpMfzk58';
 const rpc = (f, args={}) => fetch(`${URL_SB}/rest/v1/rpc/${f}`, {
@@ -127,6 +146,8 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const dire = (id, t, c='err') => { $(id).innerHTML = `<div class="msg ${c}">${t}</div>`; };
 const lienDe = p => `https://site.wodly-app.com/concours/?p=${encodeURIComponent(p)}`;
+
+if (!porte()) { const t = setInterval(() => { if (porte()) { clearInterval(t); location.reload(); } }, 1000); }
 
 /* ── Filleul ── */
 const pseudoParrain = new URLSearchParams(location.search).get('p');
