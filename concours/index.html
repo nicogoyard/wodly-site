@@ -133,6 +133,7 @@ if (pseudoParrain) {
     $('titre').textContent = `${nom} t'invite sur WODly`;
     $('sous').textContent = "Le WOD du jour, un générateur de séances et un coach IA. Gratuit sur iPhone et Android.";
     $('filleul').classList.remove('cache');
+    $('parrain').classList.add('cache');   // le filleul n'a pas encore de pseudo
   }).catch(() => {});
 }
 $('form-filleul').addEventListener('submit', async e => {
