@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Concours WODly — gagne des maniques VELITES</title>
+<meta name="description" content="Invite tes partenaires d'entraînement sur WODly et gagne une paire de maniques VELITES."/>
+<meta property="og:title" content="Rejoins-moi sur WODly 💪"/>
+<meta property="og:description" content="Le WOD du jour, un générateur de séances et un coach IA. Gratuit sur iPhone et Android."/>
+<meta property="og:image" content="https://site.wodly-app.com/img/wod-du-jour.webp"/>
+<link href="../fonts/fonts.css" rel="stylesheet"/>
+<link rel="icon" href="../favicon.svg"/>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;}
+  :root{--nuit:#22304A;--orange:#FF6B35;--orange-plein:#E85F28;--creme:#FBF8F3;--bord:#E8E4DE;--doux:#71717A;}
+  body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--creme);color:#18181B;line-height:1.6;}
+  header{background:var(--nuit);color:#fff;padding:48px 24px 56px;text-align:center;}
+  header img{width:56px;height:56px;border-radius:14px;margin-bottom:18px;}
+  .pastille{display:inline-block;background:rgba(255,107,53,.18);color:#FFB08F;font-size:.75rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:6px 12px;border-radius:99px;margin-bottom:14px;}
+  h1{font-size:clamp(1.8rem,6vw,2.6rem);font-weight:900;letter-spacing:-1px;line-height:1.15;}
+  header p{color:#CBD2DE;margin-top:12px;font-size:1rem;}
+  main{max-width:620px;margin:-28px auto 0;padding:0 18px 64px;}
+  .carte{background:#fff;border:1px solid var(--bord);border-radius:18px;padding:26px 22px;margin-bottom:18px;box-shadow:0 10px 30px rgba(34,48,74,.06);}
+  h2{font-size:1.15rem;font-weight:800;margin-bottom:12px;}
+  p{color:#374151;font-size:.95rem;margin-bottom:10px;}
+  ol{margin:6px 0 4px 20px;color:#374151;font-size:.95rem;}
+  ol li{margin-bottom:8px;}
+  label{display:block;font-weight:700;font-size:.85rem;margin:6px 0;}
+  input{width:100%;font:inherit;font-size:1rem;padding:13px 14px;border:1.5px solid var(--bord);border-radius:12px;background:#fff;}
+  input:focus{outline:none;border-color:var(--orange);}
+  button,.btn{display:inline-block;width:100%;margin-top:12px;font:inherit;font-weight:800;font-size:1rem;padding:14px;border:0;border-radius:12px;background:var(--orange-plein);color:#fff;cursor:pointer;text-align:center;text-decoration:none;}
+  .btn.sombre{background:var(--nuit);}
+  button:disabled{opacity:.6;cursor:default;}
+  .lien{font-weight:700;word-break:break-all;background:#FFF8F4;border:1.5px dashed var(--orange);border-radius:12px;padding:12px 14px;margin-top:12px;}
+  .msg{border-radius:12px;padding:12px 14px;margin-top:12px;font-size:.92rem;}
+  .msg.err{background:#FEF2F2;color:#B91C1C;}
+  .msg.ok{background:#ECFDF5;color:#047857;}
+  .petit{font-size:.8rem;color:var(--doux);margin-top:10px;}
+  table{width:100%;border-collapse:collapse;font-size:.95rem;}
+  td{padding:9px 4px;border-bottom:1px solid var(--bord);}
+  td.r{width:38px;font-weight:800;color:var(--orange);}
+  td.p{text-align:right;font-weight:800;}
+  .stores{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+  .cache{display:none;}
+  footer{text-align:center;padding:28px 24px;font-size:.8rem;color:#A8A29E;}
+  footer a{color:inherit;}
+</style>
+</head>
+<body>
+<header>
+  <img src="../img/logo.webp" alt="WODly"/>
+  <div class="pastille">Concours · du 8 au 21 décembre</div>
+  <h1 id="titre">Gagne une paire de maniques VELITES</h1>
+  <p id="sous">Invite tes partenaires d'entraînement sur WODly. Les 3 meilleurs recruteurs gagnent.</p>
+</header>
+
+<main>
+  <!-- ═════ Filleul : arrivé par le lien d'un parrain ═════ -->
+  <section id="filleul" class="cache">
+    <div class="carte" id="etape-mail">
+      <h2>Étape 1 — Laisse ton adresse e-mail</h2>
+      <p>Utilise <strong>la même adresse</strong> pour créer ton compte dans l'application : c'est elle qui fait gagner un point à <span class="nom-parrain"></span>.</p>
+      <form id="form-filleul">
+        <label for="email">Ton adresse e-mail</label>
+        <input id="email" type="email" autocomplete="email" required placeholder="prenom@exemple.fr"/>
+        <button type="submit" id="btn-filleul">Valider</button>
+      </form>
+      <div id="msg-filleul"></div>
+      <p class="petit">Ton adresse sert uniquement à ce concours et sera supprimée au plus tard 3 mois après sa fin. <a href="reglement.html">Règlement</a></p>
+    </div>
+    <div class="carte cache" id="etape-app">
+      <h2>Étape 2 — Installe WODly</h2>
+      <p>Crée ton compte avec <strong id="rappel-email"></strong>, puis fais ta première séance avant le 21 décembre. Pas de « Masquer mon adresse » avec Apple, sinon ton parrain ne sera pas reconnu.</p>
+      <div class="stores">
+        <a class="btn sombre" href="https://apps.apple.com/app/id6785467040">App Store</a>
+        <a class="btn sombre" href="https://play.google.com/store/apps/details?id=com.nicolasgoyard.wodly">Google Play</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═════ Parrain : récupérer son lien ═════ -->
+  <section id="parrain">
+    <div class="carte">
+      <h2>Comment ça marche</h2>
+      <ol>
+        <li>Entre ton pseudo WODly ci-dessous pour obtenir <strong>ton lien personnel</strong>.</li>
+        <li>Partage-le à tes potes de box, ton coach, ton groupe WhatsApp…</li>
+        <li>Chaque personne qui laisse son e-mail sur ton lien, crée son compte avec cette adresse et fait au moins une séance te rapporte <strong>1 point</strong>.</li>
+      </ol>
+      <p class="petit">Ton pseudo s'affiche avec un @ dans l'app (Réglages › Compte). Tape-le sans le @.</p>
+      <form id="form-parrain">
+        <label for="pseudo">Ton pseudo WODly</label>
+        <input id="pseudo" autocomplete="username" autocapitalize="none" required placeholder="prenom_nom"/>
+        <button type="submit" id="btn-parrain">Obtenir mon lien</button>
+      </form>
+      <div id="msg-parrain"></div>
+      <div id="mon-lien" class="cache">
+        <div class="lien" id="lien"></div>
+        <button type="button" id="partager">Partager mon lien</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="carte">
+    <h2>Classement</h2>
+    <div id="classement"><p class="petit">Chargement…</p></div>
+    <p class="petit">Mis à jour en continu. Un filleul apparaît dès qu'il a créé son compte et fait sa première séance.</p>
+  </div>
+
+  <p class="petit" style="text-align:center"><a href="reglement.html">Règlement complet du concours</a></p>
+</main>
+
+<footer>© 2026 WODLY — <a href="../mentions-legales.html">Mentions légales</a> · <a href="../politique-de-confidentialite.html">Confidentialité</a></footer>
+
+<script>
+const URL_SB = 'https://pfbebvvbkcskmprvlluo.supabase.co';
+const CLE = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBmYmVidnZia2Nza21wcnZsbHVvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODA2MTkzODEsImV4cCI6MjA5NjE5NTM4MX0.dB43W1_ayBWvh5t25cAUWK_O7-dW0j3cCVRJpMfzk58';
+const rpc = (f, args={}) => fetch(`${URL_SB}/rest/v1/rpc/${f}`, {
+  method:'POST', headers:{apikey:CLE, Authorization:`Bearer ${CLE}`, 'Content-Type':'application/json'},
+  body:JSON.stringify(args)
+}).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const dire = (id, t, c='err') => { $(id).innerHTML = `<div class="msg ${c}">${t}</div>`; };
+const lienDe = p => `https://site.wodly-app.com/concours/?p=${encodeURIComponent(p)}`;
+
+/* ── Filleul ── */
+const pseudoParrain = new URLSearchParams(location.search).get('p');
+if (pseudoParrain) {
+  rpc('concours_parrain', {p_pseudo: pseudoParrain}).then(nom => {
+    if (!nom) return;   // pseudo inconnu : on reste sur la page parrain
+    document.querySelectorAll('.nom-parrain').forEach(e => e.textContent = nom);
+    $('titre').textContent = `${nom} t'invite sur WODly`;
+    $('sous').textContent = "Le WOD du jour, un générateur de séances et un coach IA. Gratuit sur iPhone et Android.";
+    $('filleul').classList.remove('cache');
+  }).catch(() => {});
+}
+$('form-filleul').addEventListener('submit', async e => {
+  e.preventDefault();
+  const email = $('email').value.trim();
+  $('btn-filleul').disabled = true;
+  try {
+    const r = await rpc('concours_inscrire_filleul', {p_pseudo: pseudoParrain, p_email: email});
+    if (r === 'ok') {
+      $('etape-mail').classList.add('cache');
+      $('rappel-email').textContent = email;
+      $('etape-app').classList.remove('cache');
+      $('etape-app').scrollIntoView({behavior:'smooth'});
+      return;
+    }
+    dire('msg-filleul', {email:"Cette adresse ne semble pas valide.", ferme:"Le concours n'est pas ouvert en ce moment.", pseudo:"Ce lien de parrainage n'est plus valable."}[r] || "Une erreur est survenue, réessaie.");
+  } catch { dire('msg-filleul', "Une erreur est survenue, réessaie."); }
+  $('btn-filleul').disabled = false;
+});
+
+/* ── Parrain ── */
+$('form-parrain').addEventListener('submit', async e => {
+  e.preventDefault();
+  const p = $('pseudo').value.trim().replace(/^@/, '');
+  $('msg-parrain').innerHTML = '';
+  try {
+    const nom = await rpc('concours_parrain', {p_pseudo: p});
+    if (!nom) { dire('msg-parrain', "Ce pseudo n'existe pas. Vérifie-le dans l'app, Réglages › Compte."); $('mon-lien').classList.add('cache'); return; }
+    $('lien').textContent = lienDe(p);
+    $('mon-lien').classList.remove('cache');
+  } catch { dire('msg-parrain', "Une erreur est survenue, réessaie."); }
+});
+$('partager').addEventListener('click', async () => {
+  const url = $('lien').textContent;
+  const texte = "Je m'entraîne avec WODly : WOD du jour, générateur de séances et coach IA. Rejoins-moi 💪";
+  if (navigator.share) { try { await navigator.share({title:'WODly', text:texte, url}); } catch {} return; }
+  await navigator.clipboard.writeText(url);
+  $('partager').textContent = 'Lien copié ✓';
+  setTimeout(() => $('partager').textContent = 'Partager mon lien', 2000);
+});
+
+/* ── Classement ── */
+rpc('concours_classement').then(l => {
+  $('classement').innerHTML = l.length
+    ? '<table>' + l.slice(0, 20).map(x => `<tr><td class="r">${x.rang}</td><td>${esc(x.nom)}</td><td class="p">${x.points} pt${x.points > 1 ? 's' : ''}</td></tr>`).join('') + '</table>'
+    : '<p>Personne n\'a encore marqué de point : à toi de prendre la tête !</p>';
+}).catch(() => { $('classement').innerHTML = '<p class="petit">Classement indisponible pour le moment.</p>'; });
+</script>
+</body>
+</html>
