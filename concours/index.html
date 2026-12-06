@@ -97,7 +97,10 @@
       <div id="msg-parrain"></div>
       <div id="mon-lien" class="cache">
         <div class="lien" id="lien"></div>
-        <button type="button" id="partager">Partager mon lien</button>
+        <div class="stores">
+          <button type="button" id="copier" class="btn sombre">Copier</button>
+          <button type="button" id="partager">Partager</button>
+        </div>
       </div>
     </div>
   </section>
@@ -187,13 +190,25 @@ $('form-parrain').addEventListener('submit', async e => {
     $('mon-lien').classList.remove('cache');
   } catch { dire('msg-parrain', "Une erreur est survenue, réessaie."); }
 });
+async function copier(url){
+  try { await navigator.clipboard.writeText(url); }
+  catch {   // vieux navigateurs : sélection + copie
+    const t = document.createElement('textarea'); t.value = url; document.body.appendChild(t);
+    t.select(); document.execCommand('copy'); t.remove();
+  }
+}
+$('copier').addEventListener('click', async () => {
+  await copier($('lien').textContent);
+  $('copier').textContent = 'Lien copié ✓';
+  setTimeout(() => $('copier').textContent = 'Copier', 2000);
+});
 $('partager').addEventListener('click', async () => {
   const url = $('lien').textContent;
   const texte = "Je m'entraîne avec WODly : WOD du jour, générateur de séances et coach IA. Rejoins-moi 💪";
   if (navigator.share) { try { await navigator.share({title:'WODly', text:texte, url}); } catch {} return; }
-  await navigator.clipboard.writeText(url);
+  await copier(url);
   $('partager').textContent = 'Lien copié ✓';
-  setTimeout(() => $('partager').textContent = 'Partager mon lien', 2000);
+  setTimeout(() => $('partager').textContent = 'Partager', 2000);
 });
 
 /* ── Classement ── */
