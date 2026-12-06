@@ -155,7 +155,7 @@ $('form-filleul').addEventListener('submit', async e => {
       allerAuStore();
       return;
     }
-    dire('msg-filleul', {email:"Cette adresse ne semble pas valide.", pseudo:"Ce lien de parrainage n'est plus valable."}[r] || "Une erreur est survenue, réessaie.");
+    dire('msg-filleul', {email:"Cette adresse ne semble pas valide.", pseudo:"Ce lien de parrainage n'est plus valable.", deja_utilisee:"Cette adresse a déjà été utilisée pour le concours, ou un compte WODly existe déjà avec elle : elle ne peut pas être reprise."}[r] || "Une erreur est survenue, réessaie.");
   } catch { dire('msg-filleul', "Une erreur est survenue, réessaie."); }
   $('btn-filleul').disabled = false;
 });
