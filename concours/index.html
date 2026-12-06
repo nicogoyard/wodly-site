@@ -63,9 +63,10 @@
       <form id="form-filleul">
         <label for="email">Ton adresse e-mail</label>
         <input id="email" type="email" autocomplete="email" required placeholder="prenom@exemple.fr"/>
-        <button type="submit" id="btn-filleul">Valider</button>
+        <button type="submit" id="btn-filleul">Valider et télécharger WODly</button>
       </form>
       <div id="msg-filleul"></div>
+      <p class="petit">Tu préfères télécharger sans participer ? <a href="#" id="sans-mail">Télécharger WODly directement</a> (ton parrain ne gagnera pas de point).</p>
       <p class="petit">Ton adresse sert uniquement à ce concours et sera supprimée au plus tard 3 mois après sa fin. <a href="reglement.html">Règlement</a></p>
     </div>
     <div class="carte cache" id="etape-app">
@@ -142,16 +143,36 @@ $('form-filleul').addEventListener('submit', async e => {
   $('btn-filleul').disabled = true;
   try {
     const r = await rpc('concours_inscrire_filleul', {p_pseudo: pseudoParrain, p_email: email});
-    if (r === 'ok') {
+    if (r === 'ok' || r === 'ferme') {
       $('etape-mail').classList.add('cache');
       $('rappel-email').textContent = email;
+      if (r === 'ferme') $('etape-app').querySelector('p').textContent = "Le concours n'est pas encore ouvert (il commence le 8 décembre) : ton adresse n'a pas été enregistrée. Tu peux déjà installer WODly, et revenir sur ce lien à partir du 8 si tu n'as pas encore créé ton compte.";
       $('etape-app').classList.remove('cache');
       $('etape-app').scrollIntoView({behavior:'smooth'});
+      allerAuStore();
       return;
     }
-    dire('msg-filleul', {email:"Cette adresse ne semble pas valide.", ferme:"Le concours n'est pas ouvert en ce moment.", pseudo:"Ce lien de parrainage n'est plus valable."}[r] || "Une erreur est survenue, réessaie.");
+    dire('msg-filleul', {email:"Cette adresse ne semble pas valide.", pseudo:"Ce lien de parrainage n'est plus valable."}[r] || "Une erreur est survenue, réessaie.");
   } catch { dire('msg-filleul', "Une erreur est survenue, réessaie."); }
   $('btn-filleul').disabled = false;
+});
+
+/* Ouvre directement le bon store sur téléphone ; sur ordinateur, les deux
+   boutons de l'étape 2 restent affichés. */
+const STORE_IOS = 'https://apps.apple.com/app/id6785467040';
+const STORE_ANDROID = 'https://play.google.com/store/apps/details?id=com.nicolasgoyard.wodly';
+function allerAuStore(){
+  const ua = navigator.userAgent;
+  const ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  const android = /Android/.test(ua);
+  if (ios || android) setTimeout(() => { location.href = ios ? STORE_IOS : STORE_ANDROID; }, 2500);
+}
+$('sans-mail').addEventListener('click', e => {
+  e.preventDefault();
+  $('etape-mail').classList.add('cache');
+  $('etape-app').querySelector('p').textContent = "Installe WODly et crée ton compte.";
+  $('etape-app').classList.remove('cache');
+  allerAuStore();
 });
 
 /* ── Parrain ── */
