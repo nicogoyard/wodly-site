@@ -1,0 +1,36 @@
+# WODly
+
+> WODly est une application mobile de CrossFit et de training fonctionnel (iPhone, Android, Apple Watch, Wear OS, Garmin). Chaque jour, un WOD (workout of the day), le même pour toute la communauté, adapté au niveau et au matériel de chaque athlète. Éditée par WODLY EURL (France). Disponible en 12 langues.
+
+## Ce que fait l'app
+
+- WOD du jour : un entraînement par jour, avec charges, répétitions et mouvements de remplacement selon le niveau (débutant, intermédiaire, avancé), le sexe, le matériel disponible et une éventuelle gêne.
+- Échauffement préparé pour la séance du jour (mise en route, activation, montée en intensité), avec un « Skill du mois ».
+- Chrono pour tous les formats : AMRAP, EMOM, For Time, Tabata, Death By.
+- WOD Gen : génère une séance supplémentaire selon un format et une durée (10 min à 1 h). Builder : composer son propre WOD.
+- Six programmes de 4 semaines : Hyrox, CrossFit Open, Force, Gymnastique, Endurance / Triathlète, Hybride / Général.
+- Records personnels, historique, badges, score de performance.
+- Communauté : scores de tous sur le même WOD, bravos, commentaires, profils, défis entre amis.
+- Alex, coach IA : répond aux questions sur la séance (stratégie, charges, adaptations). Analyse IA des séances avec l'abonnement Élite.
+- Montres : Apple Watch, Wear OS (Galaxy Watch…), Garmin (Connect IQ).
+
+## Tarifs (France, TTC)
+
+- Gratuit : WOD du jour, chrono, adaptations, échauffements, bibliothèque d'exercices.
+- Pro : 1,99 €/mois ou environ 19,90 €/an.
+- Élite : 2,99 €/mois ou environ 29,90 €/an (coach Alex, analyse IA, programmes, WOD Gen illimité).
+- Sans engagement, résiliable depuis l'App Store ou Google Play.
+
+## Liens
+
+- [Site](https://site.wodly-app.com/)
+- [App Store](https://apps.apple.com/app/id6785467040)
+- [Google Play](https://play.google.com/store/apps/details?id=com.nicolasgoyard.wodly)
+- [Garmin Connect IQ](https://apps.garmin.com/apps/bae760f0-1cf3-4c90-b10b-9e4e0787cae4)
+- [Mentions légales](https://site.wodly-app.com/mentions-legales.html)
+- [CGU](https://site.wodly-app.com/cgu.html)
+- [Politique de confidentialité](https://site.wodly-app.com/politique-de-confidentialite.html)
+
+## Contact
+
+admin@wodly-app.com
