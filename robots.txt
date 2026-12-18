@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /compte.html
+Disallow: /reinitialiser-mot-de-passe.html
+
+Sitemap: https://site.wodly-app.com/sitemap.xml

@@ -10,6 +10,9 @@
 <meta property="og:description" content="Ta box sur ton tel : le WOD du jour, adapté à ton niveau, avec échauffement, chrono et records.">
 <meta property="og:image" content="https://site.wodly-app.com/img/wod-du-jour.webp">
 <meta property="og:url" content="https://site.wodly-app.com/">
+<link rel="canonical" href="https://site.wodly-app.com/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "MobileApplication", "name": "WODly - WOD du jour", "operatingSystem": "iOS, Android", "applicationCategory": "HealthApplication", "inLanguage": ["fr", "en", "es", "pt", "it", "de", "nl", "pl", "sv"], "description": "Un WOD par jour, le même pour toute la communauté, adapté à ton niveau et à ton matériel : échauffement, chrono, records, programmes de 4 semaines, coach IA et montres connectées (Apple Watch, Wear OS, Garmin).", "url": "https://site.wodly-app.com/", "image": "https://site.wodly-app.com/img/wod-du-jour.webp", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "publisher": {"@type": "Organization", "name": "WODLY", "url": "https://site.wodly-app.com/", "logo": "https://site.wodly-app.com/img/logo.webp"}, "sameAs": ["https://apps.apple.com/app/id6785467040", "https://play.google.com/store/apps/details?id=com.nicolasgoyard.wodly"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Faut-il être inscrit dans une box pour utiliser WODly ?", "acceptedAnswer": {"@type": "Answer", "text": "Non. WODly s'adresse à tous ceux qui s'entraînent en CrossFit ou en training fonctionnel, en box, en salle ou à la maison. Tu indiques le matériel dont tu disposes et l'app en tient compte."}}, {"@type": "Question", "name": "Je débute : le WOD du jour est-il fait pour moi ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui. Le WOD est le même pour tout le monde, mais les charges, le volume et les mouvements s'adaptent à ton niveau. Chaque exercice a sa fiche avec une vidéo, et le bouton « Adapter » propose des versions plus accessibles."}}, {"@type": "Question", "name": "Et si j'ai une blessure ou une gêne ?", "acceptedAnswer": {"@type": "Answer", "text": "Tu peux déclarer une zone sensible dans l'app : l'échauffement et le WOD Gen l'évitent, et le WOD du jour te signale les mouvements qui la sollicitent. WODly ne remplace pas un avis médical : en cas de douleur, consulte un professionnel de santé."}}, {"@type": "Question", "name": "Dans quelles langues l'app est-elle disponible ?", "acceptedAnswer": {"@type": "Answer", "text": "WODly est disponible en 12 langues, dont le français, l'anglais, l'espagnol, le portugais, l'italien, l'allemand, le néerlandais, le polonais et le suédois. L'app suit la langue de ton téléphone."}}, {"@type": "Question", "name": "Comment résilier mon abonnement ?", "acceptedAnswer": {"@type": "Answer", "text": "L'abonnement se gère depuis ton compte App Store (iPhone) ou Google Play (Android), rubrique Abonnements. Il est sans engagement. Les conditions complètes sont dans les CGU."}}, {"@type": "Question", "name": "Comment supprimer mon compte ?", "acceptedAnswer": {"@type": "Answer", "text": "Depuis l'app, dans Réglages → Compte. La suppression efface ton compte et tes données ; les détails sont dans la politique de confidentialité."}}]}</script>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <!-- Police hébergée sur le site, comme sur les pages légales : aucun appel à
@@ -189,7 +192,7 @@ footer a:hover{color:var(--texte)}
 <header class="heros">
   <div class="contenu">
     <div class="texte">
-      <span class="pastille"><i></i>iPhone · Android · Apple Watch · Wear OS</span>
+      <span class="pastille"><i></i>iPhone · Android · Apple Watch · Wear OS · Garmin</span>
       <h1>Ta box,<br>sur ton <em>tel</em>.</h1>
       <p class="intro">Chaque jour, un WOD. Le même pour toute la communauté, avec les charges et les adaptations de ton niveau. Échauffement, chrono et records compris : tu n'as plus qu'à t'entraîner.</p>
       <div class="stores">
@@ -254,7 +257,7 @@ footer a:hover{color:var(--texte)}
       <div class="visuel"><div class="ecran"><img src="img/warm-up.webp" alt="Écran de l'échauffement" width="550" height="1195" loading="lazy"></div></div>
       <div>
         <h3>Un échauffement pensé pour la séance</h3>
-        <p>L'échauffement prépare les mouvements du WOD du jour : mise en route, activation, puis montée en intensité. L'app t'indique aussi le matériel à sortir avant de commencer.</p>
+        <p>L'échauffement prépare les mouvements du WOD du jour : mise en route, activation, puis montée en intensité. Il tient compte de ton matériel et d'une éventuelle gêne, t'indique ce qu'il faut sortir avant de commencer, et un onglet « Skill du mois » te propose un geste technique à travailler.</p>
       </div>
     </div>
 
@@ -270,7 +273,7 @@ footer a:hover{color:var(--texte)}
       <div class="visuel"><div class="ecran"><img src="img/generateur.webp" alt="Écran du générateur de WOD" width="550" height="1195" loading="lazy"></div></div>
       <div>
         <h3>WOD Gen et Builder</h3>
-        <p>Envie d'une séance en plus ? Le WOD Gen crée un WOD selon ton objectif (force, cardio ou mixte), ta durée et ton matériel. Avec le Builder, tu composes le tien, mouvement par mouvement.</p>
+        <p>Envie d'une séance en plus ? Choisis un format (AMRAP, EMOM, For Time… ou aléatoire) et une durée, de 10 minutes à une heure, sur deux roulettes : le WOD Gen compose la séance avec ton matériel et en évitant les mouvements que tu as écartés. Avec le Builder, tu composes la tienne, mouvement par mouvement.</p>
       </div>
     </div>
 
@@ -286,8 +289,18 @@ footer a:hover{color:var(--texte)}
       <div class="visuel"><div class="ecran"><img src="img/communaute.webp" alt="Écran de la communauté" width="550" height="1195" loading="lazy"></div></div>
       <div>
         <h3>La communauté et les défis</h3>
-        <p>Tout le monde fait le même WOD : tu vois les scores des autres, tu peux indiquer ta box et défier tes amis sur une séance.</p>
+        <p>Tout le monde fait le même WOD : tu vois les scores des autres, tu envoies des bravos, tu commentes leurs séances et tu consultes leurs profils, badges et records. Tu peux aussi indiquer ta box et défier tes amis sur une séance.</p>
       </div>
+    </div>
+    <h3 id="programmes" style="font-size:clamp(1.4rem,3.4vw,1.9rem);font-weight:900;letter-spacing:-.6px;margin:70px 0 12px;scroll-margin-top:80px">Six programmes de 4 semaines</h3>
+    <p class="chapo">Un objectif précis ? Un programme remplace le WOD du jour par un plan en blocs de 4 semaines, calé sur ton niveau au moment où tu l'actives. Un test clôt chaque bloc pour mesurer tes progrès.</p>
+    <div class="piliers">
+      <div class="pilier"><h3>Hyrox</h3><p>Fractionné, course enchaînée avec les stations, force : la prépa d'une course Hyrox.</p></div>
+      <div class="pilier"><h3>CrossFit Open</h3><p>Des WOD au format Open, AMRAP et For Time, pour tenir le rythme sur toute la durée.</p></div>
+      <div class="pilier"><h3>Force</h3><p>Squat, soulevé de terre et développés, en cycles de volume, de force puis d'intensité.</p></div>
+      <div class="pilier"><h3>Gymnastique</h3><p>Plus de répétitions strictes en tirage, en poussée et au gainage.</p></div>
+      <div class="pilier"><h3>Endurance / Triathlète</h3><p>Un moteur aérobie construit au seuil, en VO2 max et en sorties longues.</p></div>
+      <div class="pilier"><h3>Hybride / Général</h3><p>Une séance de force, une de moteur et un WOD chaque semaine, pour progresser partout.</p></div>
     </div>
   </div>
 </section>
@@ -334,9 +347,9 @@ footer a:hover{color:var(--texte)}
       </div>
       <div class="montre">
         <div class="cadrans"><div class="garmin-visuel">WOD<span>ly</span></div></div>
-        <span class="statut">En cours de validation</span>
+        <span class="statut">Nouveau</span>
         <h3>Garmin</h3>
-        <p>L'application Garmin est en cours de validation sur le Connect IQ Store.</p>
+        <p>Le chrono et l'exercice en cours sur ta montre Garmin, avec iPhone comme avec Android. <a href="https://apps.garmin.com/apps/bae760f0-1cf3-4c90-b10b-9e4e0787cae4" style="color:var(--orange-texte);font-weight:700">Voir sur le Connect IQ Store →</a></p>
       </div>
     </div>
   </div>
